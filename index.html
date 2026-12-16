@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>123456class - 우리 반 활동 공간</title>
+  <!-- 가독성 높은 한글 폰트: Pretendard & 귀여운 포인트 폰트: Jua -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FFFDF5 0%, #FFF4E6 50%, #F0F9FF 100%);
+      --text-main: #2D3748;
+      --text-sub: #5A6577;
+      --card-bg: #FFFFFF;
+      --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 14px 28px rgba(0, 0, 0, 0.1);
+      --radius-lg: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* 상단 헤더 영역 */
+    header {
+      text-align: center;
+      padding: 28px 16px 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #FFF0B3;
+      color: #8A5A00;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(255, 200, 0, 0.15);
+    }
+
+    h1 {
+      font-family: 'Jua', 'Pretendard', sans-serif;
+      font-size: clamp(2.3rem, 6vw, 3.4rem);
+      color: #FF7A59;
+      letter-spacing: 0.5px;
+      text-shadow: 2px 3px 0px #FFE3D8;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.8vw, 1.15rem);
+      color: var(--text-sub);
+      font-weight: 500;
+      max-width: 540px;
+      margin: 0 auto;
+      word-break: keep-all;
+    }
+
+    /* 카테고리 필터 탭 (모바일에서도 터치하기 편한 크기) */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 2px solid transparent;
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-2px);
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background: #FF7A59;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 122, 89, 0.35);
+    }
+
+    /* 카드 그리드 레이아웃 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    /* 개별 카드 스타일 */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover, .card:focus-visible {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      outline: none;
+    }
+
+    .card:active {
+      transform: scale(0.98);
+    }
+
+    /* 카드 상단 태그 & 아이콘 */
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+    }
+
+    .tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .tag-class {
+      background: #E6F4FF;
+      color: #096DD9;
+    }
+
+    .tag-break {
+      background: #FFF1F0;
+      color: #CF1322;
+    }
+
+    /* 카드 본문 */
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+
+    .card-desc {
+      font-size: 0.96rem;
+      color: var(--text-sub);
+      margin-bottom: 20px;
+      word-break: keep-all;
+    }
+
+    /* 카드 하단 버튼 느낌 영역 */
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #FF7A59;
+      margin-top: auto;
+    }
+
+    .card-action span {
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover .card-action span {
+      transform: translateX(4px);
+    }
+
+    /* 카드별 파스텔 포인트 컬러 */
+    .card-1 .icon-box { background: #FFF2CC; }
+    .card-2 .icon-box { background: #E3F9E5; }
+    .card-3 .icon-box { background: #E0F2FE; }
+    .card-4 .icon-box { background: #FCE7F3; }
+    .card-5 .icon-box { background: #EDE9FE; }
+
+    /* 푸터 */
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.9rem;
+      color: #8792A2;
+    }
+
+    /* 모바일 최적화 (화면 너비 480px 이하) */
+    @media (max-width: 480px) {
+      body {
+        padding: 16px 14px 48px;
+      }
+
+      header {
+        padding: 20px 8px 26px;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .icon-box {
+        width: 50px;
+        height: 50px;
+        font-size: 1.7rem;
+      }
+
+      .card-title {
+        font-size: 1.22rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">✨ 우리 반 즐거운 배움터</div>
+      <h1>123456class</h1>
+      <p class="subtitle">수업 시간에는 똑똑하게! 쉬는 시간에는 신나게!<br>원하는 활동 카드를 눌러 바로 시작해 보세요.</p>
+    </header>
+
+    <!-- 활동 분류 필터 -->
+    <nav class="filter-bar" aria-label="활동 분류">
+      <button class="filter-btn active" data-filter="all">전체 보기 (5)</button>
+      <button class="filter-btn" data-filter="class">📚 수업 활동</button>
+      <button class="filter-btn" data-filter="break">🎈 쉬는 시간</button>
+    </nav>
+
+    <!-- 5개 예시 카드 목록 -->
+    <main class="card-grid" id="cardGrid">
+      <!-- 카드 1 -->
+      <a href="#quiz" class="card card-1" data-category="class" onclick="openActivity(event, '오늘의 퀴즈 대결')">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">💡</div>
+            <span class="tag tag-class">수업 활동</span>
+          </div>
+          <h2 class="card-title">오늘의 퀴즈 대결</h2>
+          <p class="card-desc">배운 내용을 재미있는 OX 퀴즈와 스피드 문제로 복습해 보아요!</p>
+        </div>
+        <div class="card-action">활동 시작하기 <span>→</span></div>
+      </a>
+
+      <!-- 카드 2 -->
+      <a href="#board" class="card card-2" data-category="class" onclick="openActivity(event, '우리 반 생각 칠판')">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📝</div>
+            <span class="tag tag-class">수업 활동</span>
+          </div>
+          <h2 class="card-title">우리 반 생각 칠판</h2>
+          <p class="card-desc">수업 주제에 대한 내 생각을 포스트잇처럼 붙이고 친구들과 나누어요.</p>
+        </div>
+        <div class="card-action">활동 시작하기 <span>→</span></div>
+      </a>
+
+      <!-- 카드 3 -->
+      <a href="#word" class="card card-3" data-category="class" onclick="openActivity(event, '낱말 짝꿍 찾기')">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🧩</div>
+            <span class="tag tag-class">수업 활동</span>
+          </div>
+          <h2 class="card-title">낱말 짝꿍 찾기</h2>
+          <p class="card-desc">카드를 뒤집어 핵심 개념과 뜻을 연결하는 두뇌 회전 미니 게임이에요.</p>
+        </div>
+        <div class="card-action">활동 시작하기 <span>→</span></div>
+      </a>
+
+      <!-- 카드 4 -->
+      <a href="#draw" class="card card-4" data-category="break" onclick="openActivity(event, '쉬는 시간 그림 릴레이')">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🎨</div>
+            <span class="tag tag-break">쉬는 시간</span>
+          </div>
+          <h2 class="card-title">쉬는 시간 그림 릴레이</h2>
+          <p class="card-desc">제시어를 보고 쓱쓱 그림을 그려 친구들에게 퀴즈를 내보세요!</p>
+        </div>
+        <div class="card-action">놀러 가기 <span>→</span></div>
+      </a>
+
+      <!-- 카드 5 -->
+      <a href="#music" class="card card-5" data-category="break" onclick="openActivity(event, '우리 반 신청곡 우체통')">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🎵</div>
+            <span class="tag tag-break">쉬는 시간</span>
+          </div>
+          <h2 class="card-title">우리 반 신청곡 우체통</h2>
+          <p class="card-desc">점심시간이나 쉬는 시간에 함께 듣고 싶은 신나는 노래를 신청해요.</p>
+        </div>
+        <div class="card-action">신청하러 가기 <span>→</span></div>
+      </a>
+    </main>
+
+    <footer>
+      <p>© 2026 123456class · 언제 어디서나 즐거운 우리 반 홈페이지</p>
+    </footer>
+  </div>
+
+  <script>
+    // 카테고리 필터 기능
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 예시 카드 클릭 안내 (추후 실제 링크로 교체 가능)
+    function openActivity(event, title) {
+      event.preventDefault();
+      alert('[' + title + '] 활동 페이지로 이동합니다!\n(HTML 코드에서 href 주소만 연결하면 바로 작동해요.)');
+    }
+  </script>
+</body>
+</html>
